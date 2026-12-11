@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Voxel Game Devlogs</title>
+    <link rel="shortcut icon" href="./images/icon.png" type="image/png">
+      <style>
+        html{
+          background-color: #0B5;
+        }
+        body{
+          font-family:courier;
+          color: #362412;
+          width:90%;
+          margin-left:5%;
+        }
+        #navigation{
+          float:left;
+          width:9%;
+          height:80vh;
+          background-color: #C96;
+		  overflow-y:scroll;
+        }
+        #navigation>button{
+          margin:5%;
+          margin-bottom:0;
+          font-family:arial;
+        }
+        #pageDisplay{
+          float:right;
+          width:90%;
+          height:80vh;
+          border:none;
+          background-color: #0C6;
+        }
+        body>h1,h3{
+          margin-left:10%;
+        }
+      </style>
+      <script src="./pages.js"></script>
+    </head>
+    <body>
+      <h1>Voxel Game Devlogs</h1>
+      <h3>By Nat</h3>
+      <div id="navigation"></div>
+      <iframe id="pageDisplay"></iframe>
+      <script>
+        let navDiv = document.getElementById("navigation");
+        let pageDisplay = document.getElementById("pageDisplay");
+        let buttons = [];
+        let buttonNames = [];
+        let pageNames = [];
+        for(let p in pages){
+          buttonNames.push(pages[p].buttonLabel);
+          pageNames.push(pages[p].filename)
+        }
+        for(let n in buttonNames){
+          let button = document.createElement("button");
+          button.innerText = buttonNames[n];
+          button.onclick = ()=>{
+            pageDisplay.src = "./pages/"+pageNames[n]+".html";
+            window.location.hash=pageNames[n];
+            for(let b in buttons){
+              buttons[b].style["background-color"] = "";
+            }
+            buttons[n].style["background-color"] = "lime";
+          };
+          navDiv.appendChild(button);
+          navDiv.appendChild(document.createElement("br"));
+          buttons.push(button);
+        }
+
+        let page = window.location.hash.substring(1)||0;
+        if(pageNames.indexOf(page)>=0){
+          page = pageNames.indexOf(page);
+        }
+        try{
+          buttons[page].onclick();
+        }catch{
+          buttons[0].onclick();
+        }
+      </script>
+    </body>
+</html>
